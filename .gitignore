@@ -1,0 +1,65 @@
+# Default ignored files
+/shelf/
+/workspace.xml
+# Editor-based HTTP Client requests
+/httpRequests/
+# Ignored default folder with query files
+/queries/
+# Datasource local storage ignored files
+/dataSources/
+/dataSources.local.xml
+.*json
+.*xml
+### IntelliJ IDEA ###
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+### Build Tools (Maven & Gradle) ###
+target/
+build/
+.gradle/
+!gradle/wrapper/gradle-wrapper.jar
+
+### Java Compiled & Package Files ###
+*.class
+*.jar
+*.war
+*.ear
+hs_err_pid*
+
+### Test Automation Reports & Artifacts ###
+test-output/
+allure-results/
+allure-report/
+extent-reports/
+reports/
+screenshots/
+videos/
+downloads/
+playwright-report/
+test-results/
+
+### Logs ###
+logs/
+*.log
+
+### WebDriver Executables & Browser Profiles ###
+chromedriver*
+geckodriver*
+msedgedriver*
+.wdm/
+
+### Secrets & Local Environment Config ###
+.env
+*.env
+config.local.properties
+credentials.json
+
+### Operating System Files ###
+.DS_Store
+Thumbs.db
+desktop.ini
+

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="Learning TestNG Suite" verbose="1" thread-count="2" parallel="methods">
+    <!--<suite name="Open Cart Sanity Test" verbose="3"
+    thread-count="3" parallel="tests">-->
+
+    <test name="GooglePage Test">
+        <parameter name="url" value="https://www.google.com/"/>
+        <parameter name="browser" value="chrome"/>
+        <parameter name="headless" value="true"/>
+        <classes>
+            <class name="com.qa.opencart.learntests.GoogleTest"/>
+        </classes>
+    </test>
+    <!--    <test name="OpenCartPage Test">-->
+    <!--        <parameter name="url" value="https://naveenautomationlabs.com/opencart/index.php?"/>-->
+    <!--        <parameter name="browser" value="chrome"/>-->
+    <!--        <classes>-->
+    <!--            <class name="com.qa.opencart.learntests.OpenCartTest"/>-->
+    <!--        </classes>-->
+    <!--    </test>-->
+
+
+</suite>
