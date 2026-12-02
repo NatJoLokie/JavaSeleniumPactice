@@ -48,6 +48,7 @@ public class RegistrationPage {
         }
         elementUtil.doClick(agreeCheckBox);
 //        elementUtil.doClick(continueButton);
+//        elementUtil.doClick(continueButton);
 
         String registrationSuccessMessageHeader = elementUtil.waitForElementVisible(successMessageHeader, 7).getText();
         if (registrationSuccessMessageHeader.equals("Your Account Has Been Created!")) {

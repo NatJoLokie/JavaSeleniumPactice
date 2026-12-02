@@ -10,6 +10,9 @@
 /dataSources.local.xml
 .*json
 .*xml
+.*jpg
+.*png
+.*html
 ### IntelliJ IDEA ###
 .idea/
 *.iml
