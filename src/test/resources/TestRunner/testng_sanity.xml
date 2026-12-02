@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="Open Cart Sanity Suite" verbose="3" thread-count="5" parallel="tests">
+    <!--<suite name="Open Cart Sanity Test" verbose="3"
+    thread-count="3" parallel="tests">-->
+
+    <test name="Login Page Test">
+        <parameter name="browser" value="chrome"/>
+        <classes>
+            <class name="com.qa.opencart.tests.LoginPageTest"/>
+        </classes>
+    </test>
+<!--    <test name="Account Page Test">
+        <parameter name="browser" value="firefox"/>
+        <classes>
+            <class name="com.qa.opencart.tests.AccountPageTest"/>
+        </classes>
+    </test>
+    <test name="Search Product Page Test">
+        <parameter name="browser" value="edge"/>
+        <classes>
+            <class name="com.qa.opencart.tests.SearchProductTest"/>
+        </classes>
+    </test>
+    <test name="Product Info Page Test">
+        <parameter name="browser" value="chrome"/>
+        <classes>
+            <class name="com.qa.opencart.tests.ProductInfoTest"/>
+        </classes>
+    </test>
+    <test name="Registration Page Test">
+        <parameter name="browser" value="chrome"/>
+        <classes>
+            <class name="com.qa.opencart.tests.RegistrationTest"/>
+        </classes>
+    </test>-->
+
+
+</suite>

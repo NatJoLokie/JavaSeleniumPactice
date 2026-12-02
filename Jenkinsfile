@@ -25,26 +25,21 @@ pipeline
             }
         }
 
-
         stage("Deploy to DEV"){
             steps{
                 echo("deploy to DEV")
             }
         }
 
-
-
         stage('Sanity Automation Tests on DEV') {
             steps {
                 catchError(buildResult: 'SUCCESS', stageResult: 'FAILURE') {
-                    git 'https://github.com/naveenanimation20/Dec2023POMSeries.git'
-                    sh "mvn clean test -Dsurefire.suiteXmlFiles=src/test/resources/testrunners/testng_sanity.xml -Denv=dev"
+                    git 'https://github.com/NatJoLokie/JavaSeleniumPactice.git'
+                    sh "mvn clean test -Dsurefire.suiteXmlFiles=src/test/resources/TestRunner/testng_sanity.xml -Denv=dev"
 
                 }
             }
         }
-
-
 
         stage("Deploy to QA"){
             steps{
@@ -52,18 +47,15 @@ pipeline
             }
         }
 
-
-
         stage('Regression Automation Tests') {
             steps {
                 catchError(buildResult: 'SUCCESS', stageResult: 'FAILURE') {
-                    git 'https://github.com/naveenanimation20/Dec2023POMSeries.git'
-                    sh "mvn clean test -Dsurefire.suiteXmlFiles=src/test/resources/testrunners/testng_regression.xml -Denv=qa"
+                    git 'https://github.com/NatJoLokie/JavaSeleniumPactice.git'
+                    sh "mvn clean test -Dsurefire.suiteXmlFiles=src/test/resources/TestRunner/testng_chrome.xml -Denv=qa"
 
                 }
             }
         }
-
 
         stage('Publish Allure Reports') {
            steps {
@@ -78,7 +70,6 @@ pipeline
                 }
             }
         }
-
 
         stage('Publish Extent Report'){
             steps{
@@ -101,14 +92,12 @@ pipeline
         stage('Sanity Automation Test') {
             steps {
                 catchError(buildResult: 'SUCCESS', stageResult: 'FAILURE') {
-                    git 'https://github.com/naveenanimation20/Dec2023POMSeries.git'
-                    sh "mvn clean test -Dsurefire.suiteXmlFiles=src/test/resources/testrunners/testng_sanity.xml -Denv=stage"
+                    git 'https://github.com/NatJoLokie/JavaSeleniumPactice.git'
+                    sh "mvn clean test -Dsurefire.suiteXmlFiles=src/test/resources/TestRunner/testng_sanity.xml -Denv=dev"
 
                 }
             }
         }
-
-
 
         stage('Publish sanity Extent Report'){
             steps{

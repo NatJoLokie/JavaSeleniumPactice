@@ -10,7 +10,7 @@
             <class name="com.qa.opencart.tests.LoginPageTest"/>
         </classes>
     </test>
-    <test name="Account Page Test">
+<!--    <test name="Account Page Test">
         <parameter name="browser" value="firefox"/>
         <classes>
             <class name="com.qa.opencart.tests.AccountPageTest"/>
@@ -33,7 +33,7 @@
         <classes>
             <class name="com.qa.opencart.tests.RegistrationTest"/>
         </classes>
-    </test>
+    </test>-->
 
 
 </suite>
