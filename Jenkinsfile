@@ -35,7 +35,7 @@ pipeline
             steps {
                 catchError(buildResult: 'SUCCESS', stageResult: 'FAILURE') {
                     git 'https://github.com/NatJoLokie/JavaSeleniumPactice.git'
-                    sh "mvn clean test -Dsurefire.suiteXmlFiles=src/test/resources/TestRunner/testng_sanity.xml -Denv=dev"
+                    bat "mvn clean test -Dsurefire.suiteXmlFiles=src/test/resources/TestRunner/testng_sanity.xml -Denv=dev"
 
                 }
             }
@@ -51,7 +51,7 @@ pipeline
             steps {
                 catchError(buildResult: 'SUCCESS', stageResult: 'FAILURE') {
                     git 'https://github.com/NatJoLokie/JavaSeleniumPactice.git'
-                    sh "mvn clean test -Dsurefire.suiteXmlFiles=src/test/resources/TestRunner/testng_chrome.xml -Denv=qa"
+                    bat "mvn clean test -Dsurefire.suiteXmlFiles=src/test/resources/TestRunner/testng_chrome.xml -Denv=qa"
 
                 }
             }
@@ -93,7 +93,7 @@ pipeline
             steps {
                 catchError(buildResult: 'SUCCESS', stageResult: 'FAILURE') {
                     git 'https://github.com/NatJoLokie/JavaSeleniumPactice.git'
-                    sh "mvn clean test -Dsurefire.suiteXmlFiles=src/test/resources/TestRunner/testng_sanity.xml -Denv=dev"
+                    bat "mvn clean test -Dsurefire.suiteXmlFiles=src/test/resources/TestRunner/testng_sanity.xml -Denv=dev"
 
                 }
             }
