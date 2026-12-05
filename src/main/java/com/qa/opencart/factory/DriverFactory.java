@@ -1,5 +1,6 @@
 package com.qa.opencart.factory;
 
+import com.qa.opencart.exceptions.BrowserException;
 import com.qa.opencart.logger.Log;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
@@ -8,11 +9,15 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.io.FileHandler;
+import org.openqa.selenium.remote.RemoteWebDriver;
+import org.openqa.selenium.safari.SafariDriver;
 
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.net.MalformedURLException;
+import java.net.URL;
 import java.time.Duration;
 import java.util.Properties;
 
@@ -36,25 +41,41 @@ public class DriverFactory {
         Log.info("Launching browser with " + browserName);
         optionsManager = new OptionsManager(prop);
 
-        switch (browserName.toLowerCase().trim()) {
+        switch (browserName.trim().toLowerCase()) {
             case "chrome":
-//                driver = new ChromeDriver(optionsManager.getChromeOptions());
-                tlDriver.set(new ChromeDriver(optionsManager.getChromeOptions()));
+                if (Boolean.parseBoolean(prop.getProperty("remote"))) {
+                    // remote - grid execution:
+                    init_remoteDriver("chrome");
+                } else {
+                    // run it on local:
+                    tlDriver.set(new ChromeDriver(optionsManager.getChromeOptions()));
+                }
                 break;
             case "firefox":
-//                driver = new FirefoxDriver(optionsManager.getFirefoxOptions());
-                tlDriver.set(new FirefoxDriver(optionsManager.getFirefoxOptions()));
+                if (Boolean.parseBoolean(prop.getProperty("remote"))) {
+                    // remote - grid execution:
+                    init_remoteDriver("firefox");
+                } else {
+                    tlDriver.set(new FirefoxDriver(optionsManager.getFirefoxOptions()));
+                }
                 break;
             case "edge":
-//                driver = new EdgeDriver(optionsManager.getEdgeOptions());
-                tlDriver.set(new EdgeDriver(optionsManager.getEdgeOptions()));
+                if (Boolean.parseBoolean(prop.getProperty("remote"))) {
+                    // remote - grid execution:
+                    init_remoteDriver("edge");
+                } else {
+                    tlDriver.set(new EdgeDriver(optionsManager.getEdgeOptions()));
+                }
+                break;
+            case "safari":
+                tlDriver.set(new SafariDriver());
                 break;
             default:
-//                driver = new ChromeDriver(optionsManager.getChromeOptions());
-//                System.out.println("!!! *** Executing Suite with default Browser *** !!!");
-                Log.error("!!! *** PLEASE PASS THE CORRECT BROWSER NAME *** !!!" + browserName);
-//                break;
+                // System.out.println("plz pass the right browser...." + browserName);
+                Log.error("plz pass the right browser...." + browserName);
+                throw new BrowserException("NO BROWSER FOUND..." + browserName);
         }
+        
         getDriver().manage().window().maximize();
         getDriver().get("https://naveenautomationlabs.com/opencart/index.php?route=account/login");
         getDriver().manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
@@ -65,6 +86,35 @@ public class DriverFactory {
     public static WebDriver getDriver() {
         return tlDriver.get();
     }
+
+    private void init_remoteDriver(String browserName) {
+
+        System.out.println("Running tests on Remote GRID on browser: " + browserName);
+
+        try {
+            switch (browserName.toLowerCase().trim()) {
+                case "chrome":
+                    tlDriver.set(
+                            new RemoteWebDriver(new URL(prop.getProperty("huburl")), optionsManager.getChromeOptions()));
+                    break;
+                case "firefox":
+                    tlDriver.set(
+                            new RemoteWebDriver(new URL(prop.getProperty("huburl")), optionsManager.getFirefoxOptions()));
+                    break;
+                case "edge":
+                    tlDriver.set(new RemoteWebDriver(new URL(prop.getProperty("huburl")), optionsManager.getEdgeOptions()));
+                    break;
+                default:
+                    System.out.println("plz pass thr right supported browser on GRID....");
+                    break;
+            }
+
+        } catch (MalformedURLException e) {
+            e.printStackTrace();
+        }
+
+    }
+
 
     public Properties initProps() {
         prop = new Properties();

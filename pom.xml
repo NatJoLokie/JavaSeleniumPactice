@@ -122,10 +122,10 @@
                 <version>3.5.2</version>
                 <configuration>
                     <suiteXmlFiles>
-                        <!--<suiteXmlFile>src/test/resources/TestRunner/testng_chrome.xml</suiteXmlFile>-->
+                        <suiteXmlFile>src/test/resources/TestRunner/testng_chrome.xml</suiteXmlFile>
 
                         <!--suppress UnresolvedMavenProperty -->
-                        <suiteXmlFile>${suiteXmlFile}</suiteXmlFile>
+<!--                        <suiteXmlFile>${suiteXmlFile}</suiteXmlFile>-->
                     </suiteXmlFiles>
                     <argLine>
                         -javaagent:"${settings.localRepository}/org/aspectj/aspectjweaver/${aspectj.version}/aspectjweaver-${aspectj.version}.jar"
