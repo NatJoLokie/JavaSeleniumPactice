@@ -123,7 +123,6 @@
                 <configuration>
                     <suiteXmlFiles>
 <!--                        <suiteXmlFile>src/test/resources/TestRunner/testng_chrome.xml</suiteXmlFile>-->
-
                         <!--suppress UnresolvedMavenProperty -->
                         <suiteXmlFile>${suiteXmlFile}</suiteXmlFile>
                     </suiteXmlFiles>
